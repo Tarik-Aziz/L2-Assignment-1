@@ -12,7 +12,7 @@ function reverseString(str: string): string {
   return str.split("").reverse().join("");
 }
 
-// Problem 3: Union Type & Type Guard
+// Problem 3:
 type StringOrNumber = string | number;
 
 function checkType(value: StringOrNumber): "String" | "Number" {
@@ -21,12 +21,12 @@ function checkType(value: StringOrNumber): "String" | "Number" {
 }
 
 
-// Problem 4: Generic getProperty
+// Problem 4:
 function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {
   return obj[key];
 }
 
-// Problem 5: Book Interface & toggleReadStatus
+// Problem 5:
 interface Book {
   title: string;
   author: string;
@@ -35,4 +35,26 @@ interface Book {
 
 function toggleReadStatus(book: Book): Book & { isRead: boolean } {
   return { ...book, isRead: true };
+}
+
+// Problem 6:
+class Person {
+  constructor(public name: string, public age: number) {}
+}
+
+class Student extends Person {
+  constructor(name: string, age: number, public grade: string) {
+    super(name, age);
+  }
+
+  getDetails(): string {
+    return `Name: ${this.name}, Age: ${this.age}, Grade: ${this.grade}`;
+  }
+}
+
+
+// Problem 7:
+function getIntersection(arr1: number[], arr2: number[]): number[] {
+  const set = new Set(arr2);
+  return arr1.filter((n) => set.has(n));
 }
